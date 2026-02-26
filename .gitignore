@@ -1,0 +1,5 @@
+/bin/*
+/obj/*
+/WPF音乐播放器.csproj
+/WPF音乐播放器.csproj.user
+/favicon.ico

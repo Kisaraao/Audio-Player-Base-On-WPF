@@ -1,0 +1,49 @@
+﻿<Window x:Class="WPF音乐播放器.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF音乐播放器"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Title="Audio Player" Height="550" Width="350">
+    <Window.InputBindings>
+        <KeyBinding Key="Space" Command="{Binding ToggleCommand}"/>
+    </Window.InputBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Button Command="{Binding SelectFolderCommand}" Content="Load" Padding="5" Margin="5,0"/>
+        </StackPanel>
+        <TextBlock VerticalAlignment="Center" Margin="10" Grid.Row="1" Text="{Binding CurrentFolder, StringFormat='当前路径：{0}'}"/>
+        <ListView MouseDoubleClick="ListView_MouseDoubleClick" SelectedItem="{Binding SelectedSong}" SelectionMode="Single" ItemsSource="{Binding Songs}" Grid.Row="2">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel x:Name="song_bg" Orientation="Horizontal">
+                        <TextBlock Text="{Binding Title}" Margin="10,0"/>
+                        <TextBlock Text="{Binding Duration,StringFormat='时长：{0:mm\\:ss}'}" Margin="10,0"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Grid Margin="10" Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <TextBlock Margin="5,0" Text="音量：" VerticalAlignment="Center"/>
+                <Slider Width="225" SmallChange="0.01" LargeChange="0.01" Value="{Binding Volume, UpdateSourceTrigger=PropertyChanged}" Margin="15" Minimum="0" Maximum="1"/>
+            </StackPanel>
+            <StackPanel Margin="5" Grid.Row="1" HorizontalAlignment="Center" Orientation="Horizontal">
+                <Button Command="{Binding PlaySongCommand}" Width="100" Height="35" Content="Play" FontSize="16"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
